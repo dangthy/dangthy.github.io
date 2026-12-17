@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Indique au navigateur du téléphone d’afficher la page de manière à ce
+    qu’elle s’adapte à la largeur de l’écran -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Police Poppins (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" type="text/css" href="deco.css" />
+    <title>Portfolio_DANG Thi Hai Yen</title>
+  </head>
+  <body>
+    <header>
+      <a href="#accueil" class="logo">DANG Thi Hai Yen</a>
+      <nav class="menu">
+        <ul>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="CV_DANG_Thi_Hai_Yen.pdf" target="_blank">CV</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section id="accueil">
+        <h1>DANG Thi Hai Yen</h1>
+        <p>Étudiante en BUT Informatique à Grenoble</p>
+      </section>
+      <section id="apropos">
+        <h2>À propos</h2>
+        <div class="contenu">
+          <img src="image/portrait.jpg" alt="Portrait de DANG Thi Hai Yen" />
+          <div class="texte_apropos">
+            <p class="salut">Bonjour et bienvenue sur mon portfolio !</p>
+            <p>
+              Arrivée du Vietnam en 2024, j'ai appris le français puis choisi le
+              BUT Informatique pour son approche concrète du développement.
+              Aujourd'hui dans le parcours
+              <strong>« Réalisation d'applications »</strong>, je m'intéresse
+              particulièrement à l'intégration de l'intelligence artificielle
+              dans les applications. Je recherche
+              <strong>un stage de 8 à 10 semaines</strong>, du 19 avril au 25
+              juin 2027, puis une alternance en 3e année. N'hésitez pas à
+              découvrir mes projets et à me contacter !
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="parcours">
+        <h2>Parcours</h2>
+        <ul class="frise">
+          <li>
+            <span class="annee">2026 – présent</span>
+            <strong>BUT Informatique</strong> – IUT2 Grenoble
+            <p>2e année, parcours Réalisation d'applications</p>
+          </li>
+          <li>
+            <span class="annee">2025 – 2026</span>
+            <strong>Licence 1 Informatique</strong> – Université Grenoble Alpes
+          </li>
+          <li>
+            <span class="annee">2024 – 2025</span>
+            <strong>Apprentissage du français</strong> – Lyon
+          </li>
+          <li>
+            <span class="annee">2023</span>
+            <strong>Baccalauréat général</strong> – Hanoï, Vietnam
+          </li>
+        </ul>
+      </section>
+      <section id="projets">
+        <h2>Projets</h2>
+        <div class="projets_liste">
+          <article class="carte_projet algorithmique">
+            <p class="domaine">Algorithmique</p>
+            <h3>Scrabble</h3>
+            <p class="contexte">
+              UGA · Semestre 1 · en binôme avec TRAN Ngoc Phuong Anh
+            </p>
+            <ul class="details">
+              <li>Jeu de Scrabble complet : plateau 15×15 et cases bonus</li>
+              <li>Vérification des mots avec un dictionnaire</li>
+              <li>Calcul des scores et détection de fin de partie</li>
+            </ul>
+            <ul class="technos">
+              <li>Python</li>
+            </ul>
+            <a
+              href="https://github.com/dangthy/dangthy.github.io/tree/main/projets/scrabble"
+              target="_blank"
+              >Voir le code ↗</a
+            >
+            <a href="projets/scrabble/rapport.pdf" target="_blank">Rapport ↗</a>
+          </article>
+
+          <article class="carte_projet systeme">
+            <p class="domaine">Système</p>
+            <h3>Cowsay</h3>
+            <p class="contexte">
+              UGA · INF203 · en binôme avec CHINIAN Shahrzad
+            </p>
+            <ul class="details">
+              <li>
+                Recodage de la commande cowsay en C, avec options ajoutées
+              </li>
+              <li>Scripts Bash et implémentation d'un automate</li>
+            </ul>
+            <ul class="technos">
+              <li>C</li>
+              <li>Bash</li>
+            </ul>
+            <a
+              href="https://github.com/dangthy/dangthy.github.io/tree/main/projets/cowsay"
+              target="_blank"
+              >Voir le code ↗</a
+            >
+            <a href="projets/cowsay/compte-rendu.pdf" target="_blank"
+              >Rapport ↗</a
+            >
+          </article>
+
+          <article class="carte_projet algorithmique">
+            <p class="domaine">Algorithmique</p>
+            <h3>Ensembles &amp; multi-ensembles</h3>
+            <p class="contexte">
+              UGA · INF201 · en binôme avec CHINIAN Shahrzad
+            </p>
+            <ul class="details">
+              <li>Manipulation d'ensembles et de multi-ensembles</li>
+              <li>Fonctions d'ordre supérieur</li>
+            </ul>
+            <ul class="technos">
+              <li>OCaml</li>
+            </ul>
+            <a
+              href="https://github.com/dangthy/dangthy.github.io/tree/main/projets/ensembles"
+              target="_blank"
+              >Voir le code ↗</a
+            >
+          </article>
+
+          <article class="carte_projet web">
+            <p class="domaine">Web</p>
+            <h3>Portfolio</h3>
+            <p class="contexte">SAE.AS.01 · IUT2 Grenoble</p>
+            <ul class="details">
+              <li>Site d'une seule page conçu à partir de personas</li>
+              <li>
+                User stories, maquettes et évaluation avec des utilisateurs
+              </li>
+            </ul>
+            <ul class="technos">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Git</li>
+            </ul>
+            <a
+              href="https://github.com/dangthy/dangthy.github.io"
+              target="_blank"
+              >Voir le code ↗</a
+            >
+          </article>
+        </div>
+      </section>
+      <section id="competences">
+        <h2>Compétences</h2>
+
+        <h3>Compétences techniques</h3>
+        <ul class="grille_competences">
+          <li class="carte_competence">
+            <strong>Python</strong>
+            <p>Projet Scrabble</p>
+          </li>
+          <li class="carte_competence">
+            <strong>C, Bash</strong>
+            <p>Projet Cowsay</p>
+          </li>
+          <li class="carte_competence">
+            <strong>OCaml</strong>
+            <p>Projet Ensembles</p>
+          </li>
+          <li class="carte_competence">
+            <strong>HTML, CSS, Git</strong>
+            <p>Portfolio</p>
+          </li>
+          <li class="carte_competence">
+            <strong>PHP, Java, SQL</strong>
+            <p>En cours d'apprentissage à l'IUT</p>
+          </li>
+        </ul>
+
+        <h3>Compétences transversales</h3>
+        <ul class="grille_competences">
+          <li class="carte_competence">
+            <strong>Autonomie</strong>
+            <p>
+              Je finance seule mes études en France en travaillant en parallèle.
+            </p>
+          </li>
+          <li class="carte_competence">
+            <strong>Organisation</strong>
+            <p>Je concilie études, emploi étudiant et projets.</p>
+          </li>
+          <li class="carte_competence">
+            <strong>Adaptabilité</strong>
+            <p>
+              Arrivée en France en 2024, j'ai appris le français à Lyon, puis je
+              me suis réorientée de la licence vers le BUT.
+            </p>
+          </li>
+          <li class="carte_competence">
+            <strong>Travail en équipe</strong>
+            <p>
+              Trois projets réalisés en binôme : Scrabble, Cowsay, Ensembles.
+            </p>
+          </li>
+          <li class="carte_competence">
+            <strong>Sens du contact</strong>
+            <p>
+              Expériences en garde d'enfants, restauration, bar à thé et
+              onglerie.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section id="contact">
+        <h2>Contact</h2>
+        <p class="dispo">
+          Restons en contact : disponible pour un stage du 19 avril au 25 juin
+          2027.
+        </p>
+        <div class="contact_cartes">
+          <a class="carte_contact" href="mailto:yendangthihai17@gmail.com">
+            <span class="icone">✉️</span>
+            <strong>Email</strong>
+            <span>yendangthihai17@gmail.com</span>
+          </a>
+          <div class="carte_contact">
+            <span class="icone">📍</span>
+            <strong>Localisation</strong>
+            <span>Grenoble, France</span>
+          </div>
+          <a
+            class="carte_contact"
+            href="https://github.com/dangthy"
+            target="_blank"
+          >
+            <span class="icone">💻</span>
+            <strong>GitHub</strong>
+            <span>github.com/dangthy</span>
+          </a>
+          <a class="carte_contact" href="CV_DANG_Thi_Hai_Yen.pdf" download>
+            <span class="icone">📄</span>
+            <strong>CV</strong>
+            <span>Télécharger (PDF)</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <nav>
+        <a href="#apropos">À propos</a> · <a href="#parcours">Parcours</a> ·
+        <a href="#projets">Projets</a> ·
+        <a href="#competences">Compétences</a> · <a href="#contact">Contact</a>
+      </nav>
+      <p>© 2026 DANG Thi Hai Yen - BUT Informatique</p>
+    </footer>
+  </body>
+</html>

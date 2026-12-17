@@ -1,0 +1,45 @@
+================================================================
+   AUTOMATE  DU  TAMAGOSHI-VACHE   (3 etats de sante)
+================================================================
+
+Variables :
+  - fitness : niveau de sante (cache au joueur), valeur dans [0, 10]
+  - stock   : reserve de nourriture, valeur dans [0, 10]
+  - lunchfood : action du joueur, dans [0, stock]
+  - digestion : variable aleatoire dans [-3, 0]   (joueur "Nature")
+  - crop      : variable aleatoire dans [-3, +3]  (joueur "Nature")
+
+Transitions (sur fitness, apres l'action du joueur) :
+  fitness <- max(0, min(10, fitness + lunchfood + digestion))
+
+
+      +------------------+        fitness in {1..3, 7..9}
+      |    LIFEROCKS     |  <--------------------------------+
+      |  fitness in 4..6 |                                   |
+      |   (en pleine     |   fitness in 4..6                 |
+      |     forme)       |  --------------------+            |
+      +--------+---------+                      |            |
+               |                                v            |
+               | fitness in {1..3, 7..9}    +------------------+
+               +---------------------->     |    LIFESUCKS     |
+                                            |  fitness in      |
+                                            |   1..3 ou 7..9   |
+                                            |  (nauseeuse)     |
+                                            +--------+---------+
+                                                     |
+                                                     | fitness in {0, 10}
+                                                     v
+                                            +------------------+
+                                            |   BYEBYELIFE     |
+                                            |  fitness in      |
+                                            |   {0, 10}        |
+                                            |   (decedee)      |
+                                            +------------------+
+                                                  (etat final)
+
+
+Sorties (a chaque tour) :
+  (i)   affichage visuel de la vache dans son etat courant
+  (ii)  affichage de la jauge stock (mise a jour)
+  (iii) a la fin : affichage de duree_de_vie (= score final)
+

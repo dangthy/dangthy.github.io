@@ -1,0 +1,341 @@
+/* Défilement vers les ancres du menu */
+html {
+  /* laisse 80px en haut pour que la barre du menu ne cache pas le titre */
+  scroll-padding-top: 80px;
+  /* défilement fluide */
+  scroll-behavior: smooth;
+}
+/* Toute la page */
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  color: #333333;
+}
+/* Barre du haut : nom à gauche + menu à droite */
+header {
+  /* sticky : la barre défile normalement, puis reste collée
+     dans la fenêtre quand elle atteint la position "top" */
+  position: sticky;
+  /* top : 0 = collée tout en haut de l'écran (sans espace).
+     Obligatoire, sinon sticky ne fonctionne pas */
+  top: 0;
+  /* z-index : ordre d'empilement (plus le nombre est grand, plus
+     l'élément est au-dessus). La barre passe au-dessus du contenu
+     qui défile. 10 = marge pour ajouter d'autres niveaux plus tard */
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5em 1.5em;
+  background-color: #fde7ef;
+  border-bottom: 1px solid #f5c2d4;
+}
+.logo {
+  text-decoration-line: none;
+  color: #8a1f45;
+  font-weight: bold;
+  font-size: 20px;
+}
+.menu ul {
+  display: flex;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+/* Liens du menu */
+.menu ul li a {
+  /* Enlève le soulignement par défaut des liens */
+  text-decoration-line: none;
+  /* Le lien devient un bloc : toute la case (padding compris)
+     est cliquable et le fond au survol remplit toute la case */
+  display: block;
+  color: #d63a6b;
+  padding: 0.5em 1em;
+}
+/* Change de couleur au survol de la souris */
+.menu ul li a:hover {
+  color: #8a1f45;
+}
+#accueil {
+  text-align: center;
+  padding: 4em 1em;
+}
+
+#accueil h1 {
+  font-size: 2.5em;
+  margin: 0;
+}
+
+#accueil p {
+  font-size: 1.2em;
+  color: gray;
+}
+.contenu {
+  display: flex;
+  gap: 20px;
+}
+#apropos img {
+  flex-shrink: 0;
+  width: 200px;
+}
+
+/* Grille des cartes */
+.projets_liste {
+  display: grid;
+  /* autant de colonnes que possible (300px minimum chacune),
+     1fr = partage égal de l'espace restant ; 1 colonne sur téléphone */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Une carte projet */
+.carte_projet {
+  background-color: #fde7ef;
+  border: 1px solid #f5c2d4;
+  border-radius: 10px;
+  padding: 1em;
+}
+.carte_projet:hover {
+  border-color: #d63a6b;
+}
+
+/* Domaine, titre, contexte */
+.domaine {
+  margin: 0;
+  font-size: 0.8em;
+  color: gray;
+}
+.carte_projet h3 {
+  margin: 0.3em 0;
+}
+.contexte {
+  font-size: 0.9em;
+  color: gray;
+}
+
+/* Étiquettes des technologies */
+.technos {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  padding-left: 0;
+}
+.technos li {
+  background-color: #ffd45c;
+  padding: 0.2em 0.6em;
+  border-radius: 10px;
+  font-size: 0.85em;
+}
+
+/* Liens Code et Rapport */
+.carte_projet a {
+  margin-right: 1em;
+  color: #d63a6b;
+  font-weight: bold;
+}
+
+/* Sections : largeur limitée et centrée */
+#apropos, #parcours, #projets, #competences, #contact {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3em 1.5em 1em;
+}
+
+/* Parcours : frise chronologique */
+.frise {
+  list-style: none;
+  padding-left: 0;
+  border-left: 3px solid #f5c2d4;
+}
+.frise li {
+  padding: 0 0 1.2em 1.2em;
+}
+.annee {
+  display: block;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #d63a6b;
+}
+.frise p {
+  margin: 0.2em 0 0;
+  font-size: 0.9em;
+  color: gray;
+}
+
+/* Compétences : grille de cases */
+.grille_competences {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 15px;
+  list-style: none;
+  padding-left: 0;
+}
+.carte_competence {
+  background-color: #fde7ef;
+  border-left: 4px solid #d63a6b;
+  border-radius: 10px;
+  padding: 0.8em 1em;
+}
+.carte_competence strong {
+  display: block;
+  color: #d63a6b;
+}
+.carte_competence p {
+  margin: 0.3em 0 0;
+  font-size: 0.9em;
+}
+
+/* Contact : 4 cartes cliquables */
+.contact_cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+.carte_contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.2em;
+  background-color: #fde7ef;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: #333333;
+  text-decoration: none;
+}
+a.carte_contact:hover {
+  border-color: #d63a6b;
+}
+.icone {
+  font-size: 1.8em;
+}
+.carte_contact strong {
+  color: #d63a6b;
+}
+
+/* Pied de page */
+footer {
+  margin-top: 3em;
+  padding: 1.5em;
+  text-align: center;
+  background-color: #fde7ef;
+  font-size: 0.9em;
+}
+
+/* Téléphone : écrans de 700px de large ou moins */
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 120px;
+  }
+  header {
+    flex-direction: column;
+    gap: 0.3em;
+    padding: 0.5em 1em;
+  }
+  .menu ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .menu ul li a {
+    padding: 0.3em 0.6em;
+  }
+  .contenu {
+    flex-direction: column;
+    align-items: center;
+  }
+  #accueil h1 {
+    font-size: 2em;
+  }
+}
+
+/* Ordinateur : chaque section occupe un écran, contenu équilibré */
+@media (min-width: 701px) {
+  #accueil, #apropos, #parcours, #projets, #competences, #contact {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  #apropos h2, #parcours h2, #projets h2, #competences h2, #contact h2 {
+    font-size: 2em;
+    margin-bottom: 1em;
+  }
+
+  /* À propos : photo ronde + texte en colonne étroite */
+  .contenu {
+    align-items: center;
+    gap: 4em;
+  }
+  #apropos img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  #apropos p {
+    font-size: 1.3em;
+    line-height: 1.8;
+    /* texte justifié : bords gauche et droit alignés */
+    text-align: justify;
+  }
+  .salut {
+    margin-bottom: 0;
+    font-weight: 600;
+  }
+
+  /* Projets : 2 cartes par ligne */
+  .projets_liste {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Parcours : frise horizontale, du plus ancien au plus récent */
+  .frise {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 2em;
+    border-left: none;
+    border-top: 3px solid #f5c2d4;
+    padding-top: 1.8em;
+  }
+  .frise li {
+    flex: 1;
+    position: relative;
+    min-height: 200px;
+    padding: 1.8em 1.4em;
+    font-size: 1.15em;
+    background-color: #fde7ef;
+    border-radius: 12px;
+  }
+  .frise li::before {
+    content: "";
+    position: absolute;
+    top: -1.65em;
+    left: 1.4em;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #d63a6b;
+  }
+
+  /* Contact : 4 grandes cartes en 2 x 2 */
+  .dispo {
+    font-size: 1.15em;
+    margin-bottom: 1.5em;
+  }
+  .contact_cartes {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .carte_contact {
+    box-sizing: border-box;
+    min-height: 150px;
+    justify-content: center;
+    padding: 1.5em 1em;
+    font-size: 1.15em;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .icone {
+    font-size: 2.2em;
+  }
+}
