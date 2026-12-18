@@ -395,3 +395,89 @@ footer a:hover {
     font-size: 2.2em;
   }
 }
+
+/* Accueil : boutons CV et GitHub */
+.boutons {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  margin-top: 1.6em;
+}
+.bouton {
+  display: inline-block;
+  padding: 0.7em 1.8em;
+  border-radius: 30px;
+  background-color: #d63a6b;
+  color: #fffafc;
+  font-weight: 600;
+  text-decoration-line: none;
+  border: 2px solid #d63a6b;
+}
+.bouton:hover {
+  background-color: #8a1f45;
+  border-color: #8a1f45;
+}
+.bouton_clair {
+  background-color: #fffafc;
+  color: #d63a6b;
+}
+.bouton_clair:hover {
+  background-color: #fde7ef;
+  color: #8a1f45;
+}
+/* Domaine du projet : étiquette rose, plus visible */
+.domaine {
+  display: inline-block;
+  background-color: #d63a6b;
+  color: #fffafc;
+  font-weight: 600;
+  padding: 0.2em 0.8em;
+  border-radius: 12px;
+  font-size: 0.85em;
+}
+/* Ordinateur : contenu plus grand pour remplir chaque écran */
+@media (min-width: 701px) {
+  body {
+    font-size: 18px;
+  }
+  #accueil h1 {
+    font-size: 3.4em;
+  }
+  #accueil p {
+    font-size: 1.4em;
+  }
+  #projets {
+    font-size: 0.92em;
+  }
+  .carte_projet {
+    padding: 1em 1.3em;
+  }
+  .grille_competences {
+    gap: 20px;
+  }
+  .carte_competence {
+    padding: 1.1em 1.3em;
+  }
+  .frise li {
+    min-height: 260px;
+    font-size: 1.25em;
+  }
+  .carte_contact {
+    min-height: 190px;
+    font-size: 1.25em;
+  }
+}
+
+/* Accueil : contact de l'école */
+#accueil p.mail_ecole {
+  font-size: 1em;
+  color: #666;
+  margin: 0.4em 0 0;
+}
+.mail_ecole a {
+  color: #d63a6b;
+  text-decoration-line: none;
+}
+.mail_ecole a:hover {
+  color: #8a1f45;
+}
