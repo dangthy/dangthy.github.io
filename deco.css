@@ -24,20 +24,24 @@ header {
      qui défile. 10 = marge pour ajouter d'autres niveaux plus tard */
   z-index: 10;
   display: flex;
+  /* space-between les écarte au maximum (logo à gauche, menu à droite) */
   justify-content: space-between;
   align-items: center;
   padding: 0.5em 1.5em;
   background-color: #fde7ef;
   border-bottom: 1px solid #f5c2d4;
 }
+/* Nom dans la barre du haut */
 .logo {
   text-decoration-line: none;
   color: #8a1f45;
   font-weight: bold;
   font-size: 20px;
 }
+/* Menu : liens alignés horizontalement */
 .menu ul {
   display: flex;
+  /* Enlève les puces */
   list-style: none;
   padding-left: 0;
   margin: 0;
@@ -49,6 +53,7 @@ header {
   /* Le lien devient un bloc : toute la case (padding compris)
      est cliquable et le fond au survol remplit toute la case */
   display: block;
+  font-weight: bold;
   color: #d63a6b;
   padding: 0.5em 1em;
 }
@@ -56,6 +61,7 @@ header {
 .menu ul li a:hover {
   color: #8a1f45;
 }
+/* Section d'accueil */
 #accueil {
   text-align: center;
   padding: 4em 1em;
@@ -70,17 +76,22 @@ header {
   font-size: 1.2em;
   color: gray;
 }
+/* À propos : photo et texte côte à côte (flexbox) */
 .contenu {
   display: flex;
   gap: 20px;
 }
+/* flex-shrink: 0 = la photo ne rétrécit pas */
 #apropos img {
+  /* Empêche la photo de rétrécir */
   flex-shrink: 0;
   width: 200px;
 }
 
 /* Grille des cartes */
 .projets_liste {
+  /* Les cartes sont rangées en lignes et en colonnes 
+  et les cartes d'une même ligne ont la même largeur */
   display: grid;
   /* autant de colonnes que possible (300px minimum chacune),
      1fr = partage égal de l'espace restant ; 1 colonne sur téléphone */
@@ -91,10 +102,12 @@ header {
 /* Une carte projet */
 .carte_projet {
   background-color: #fde7ef;
+  /* Épaisseur, style et couleur */
   border: 1px solid #f5c2d4;
   border-radius: 10px;
   padding: 1em;
 }
+/* Au survol : bordure plus foncée */
 .carte_projet:hover {
   border-color: #d63a6b;
 }
@@ -135,7 +148,11 @@ header {
 }
 
 /* Sections : largeur limitée et centrée */
-#apropos, #parcours, #projets, #competences, #contact {
+#apropos,
+#parcours,
+#projets,
+#competences,
+#contact {
   max-width: 1200px;
   margin: 0 auto;
   padding: 3em 1.5em 1em;
@@ -145,12 +162,14 @@ header {
 .frise {
   list-style: none;
   padding-left: 0;
+  /* Dessine la ligne verticale de la frise */
   border-left: 3px solid #f5c2d4;
 }
 .frise li {
   padding: 0 0 1.2em 1.2em;
 }
 .annee {
+  /* Met l'année sur sa propre ligne */
   display: block;
   font-size: 0.85em;
   font-weight: bold;
@@ -185,7 +204,7 @@ header {
   font-size: 0.9em;
 }
 
-/* Contact : 4 cartes cliquables */
+/* Contact : 4 cartes, seules GitHub et CV sont des liens */
 .contact_cartes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -197,6 +216,7 @@ header {
   align-items: center;
   padding: 1.2em;
   background-color: #fde7ef;
+  /* bordure invisible : évite que la carte bouge au survol */
   border: 2px solid transparent;
   border-radius: 12px;
   color: #333333;
@@ -220,13 +240,23 @@ footer {
   background-color: #fde7ef;
   font-size: 0.9em;
 }
+/* Liens du pied de page : mêmes couleurs que le menu */
+footer a {
+  color: #d63a6b;
+  text-decoration-line: none;
+}
+footer a:hover {
+  color: #8a1f45;
+}
 
 /* Téléphone : écrans de 700px de large ou moins */
+/* Applique des règles seulement si l'écran respecte une condition */
 @media (max-width: 700px) {
   html {
     scroll-padding-top: 120px;
   }
   header {
+    /* Les enfants sont empilés en colonne, du haut vers le bas. */
     flex-direction: column;
     gap: 0.3em;
     padding: 0.5em 1em;
@@ -245,18 +275,36 @@ footer {
   #accueil h1 {
     font-size: 2em;
   }
+  /* Photo ronde aussi sur téléphone */
+  #apropos img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
 }
 
 /* Ordinateur : chaque section occupe un écran, contenu équilibré */
 @media (min-width: 701px) {
-  #accueil, #apropos, #parcours, #projets, #competences, #contact {
+  #accueil,
+  #apropos,
+  #parcours,
+  #projets,
+  #competences,
+  #contact {
+    /* au moins la hauteur d'un écran (vh:viewport height) moins la barre du menu */
     min-height: calc(100vh - 60px);
     display: flex;
     flex-direction: column;
     justify-content: center;
+    /* border-box inclut le padding dans la hauteur */
     box-sizing: border-box;
   }
-  #apropos h2, #parcours h2, #projets h2, #competences h2, #contact h2 {
+  #apropos h2,
+  #parcours h2,
+  #projets h2,
+  #competences h2,
+  #contact h2 {
     font-size: 2em;
     margin-bottom: 1em;
   }
@@ -269,6 +317,7 @@ footer {
   #apropos img {
     width: 220px;
     height: 220px;
+    /* object-fit : la photo remplit le cercle sans être déformée */
     object-fit: cover;
     border-radius: 50%;
   }
@@ -291,6 +340,7 @@ footer {
   /* Parcours : frise horizontale, du plus ancien au plus récent */
   .frise {
     display: flex;
+    /* row-reverse : du plus ancien (gauche) au plus récent (droite) */
     flex-direction: row-reverse;
     gap: 2em;
     border-left: none;
@@ -299,6 +349,7 @@ footer {
   }
   .frise li {
     flex: 1;
+    /* relative : le li devient le repère pour placer la pastille (::before) */
     position: relative;
     min-height: 200px;
     padding: 1.8em 1.4em;
@@ -306,11 +357,16 @@ footer {
     background-color: #fde7ef;
     border-radius: 12px;
   }
+  /* pseudo-élément : pastille ronde au-dessus de chaque étape */
   .frise li::before {
+    /* content obligatoire, sinon ::before ne s'affiche pas (vide : on veut seulement une forme) */
     content: "";
+    /* absolute : placée par rapport au li (repère), pas par rapport à la page */
     position: absolute;
+    /* top négatif : remonte la pastille au-dessus du li, sur la ligne de la frise */
     top: -1.65em;
     left: 1.4em;
+    /* carré de 16px + coins arrondis à 50 % = cercle */
     width: 16px;
     height: 16px;
     border-radius: 50%;

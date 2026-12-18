@@ -13,9 +13,10 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
     />
     <link rel="stylesheet" type="text/css" href="deco.css" />
-    <title>Portfolio_DANG Thi Hai Yen</title>
+    <title>Thi Hai Yen Dang | Portfolio</title>
   </head>
   <body>
+    <!-- En-tête fixe : nom à gauche + menu de navigation (liens vers les ancres #...) -->
     <header>
       <a href="#accueil" class="logo">DANG Thi Hai Yen</a>
       <nav class="menu">
@@ -25,15 +26,18 @@
           <li><a href="#projets">Projets</a></li>
           <li><a href="#competences">Compétences</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a href="CV_DANG_Thi_Hai_Yen.pdf" target="_blank">CV</a></li>
+          <!-- download : télécharge le PDF au lieu de l'ouvrir -->
+          <li><a href="CV_DANG_Thi_Hai_Yen.pdf" download>CV 📥</a></li>
         </ul>
       </nav>
     </header>
     <main>
+      <!-- Accueil : nom et formation -->
       <section id="accueil">
         <h1>DANG Thi Hai Yen</h1>
         <p>Étudiante en BUT Informatique à Grenoble</p>
       </section>
+      <!-- À propos (US1) : photo + présentation, formation, stage recherché, disponibilités -->
       <section id="apropos">
         <h2>À propos</h2>
         <div class="contenu">
@@ -54,10 +58,12 @@
           </div>
         </div>
       </section>
+      <!-- Parcours : frise chronologique, du plus récent au plus ancien -->
       <section id="parcours">
         <h2>Parcours</h2>
         <ul class="frise">
           <li>
+            <!-- span : balise neutre « en ligne », sans sens particulier ; elle sert seulement à mettre en forme un morceau de texte (ici l'année, avec la classe annee) -->
             <span class="annee">2026 – présent</span>
             <strong>BUT Informatique</strong> – IUT2 Grenoble
             <p>2e année, parcours Réalisation d'applications</p>
@@ -76,9 +82,11 @@
           </li>
         </ul>
       </section>
+      <!-- Projets (US3, US4, US5) : une carte par projet, la 2e classe indique le domaine -->
       <section id="projets">
         <h2>Projets</h2>
         <div class="projets_liste">
+          <!-- Chaque carte a la même structure : domaine, titre, contexte, détails, technologies, liens -->
           <article class="carte_projet algorithmique">
             <p class="domaine">Algorithmique</p>
             <h3>Scrabble</h3>
@@ -93,6 +101,7 @@
             <ul class="technos">
               <li>Python</li>
             </ul>
+            <!-- target="_blank" : ouvre le lien dans un nouvel onglet, le visiteur garde le portfolio ouvert -->
             <a
               href="https://github.com/dangthy/dangthy.github.io/tree/main/projets/scrabble"
               target="_blank"
@@ -170,6 +179,7 @@
           </article>
         </div>
       </section>
+      <!-- Compétences (US2) : techniques reliées aux projets + transversales justifiées -->
       <section id="competences">
         <h2>Compétences</h2>
 
@@ -188,12 +198,12 @@
             <p>Projet Ensembles</p>
           </li>
           <li class="carte_competence">
-            <strong>HTML, CSS, Git</strong>
+            <strong>HTML, CSS</strong>
             <p>Portfolio</p>
           </li>
           <li class="carte_competence">
             <strong>PHP, Java, SQL</strong>
-            <p>En cours d'apprentissage à l'IUT</p>
+            <p>En cours d'apprentissage</p>
           </li>
         </ul>
 
@@ -231,6 +241,7 @@
           </li>
         </ul>
       </section>
+      <!-- Contact (US6, US7) : 4 cartes (email, localisation, GitHub, CV) ; seules GitHub et CV sont des liens ; pas de formulaire car GitHub Pages n'exécute pas de PHP -->
       <section id="contact">
         <h2>Contact</h2>
         <p class="dispo">
@@ -238,11 +249,11 @@
           2027.
         </p>
         <div class="contact_cartes">
-          <a class="carte_contact" href="mailto:yendangthihai17@gmail.com">
+          <div class="carte_contact">
             <span class="icone">✉️</span>
             <strong>Email</strong>
             <span>yendangthihai17@gmail.com</span>
-          </a>
+          </div>
           <div class="carte_contact">
             <span class="icone">📍</span>
             <strong>Localisation</strong>
@@ -265,6 +276,7 @@
         </div>
       </section>
     </main>
+    <!-- Pied de page : rappel du menu + copyright -->
     <footer>
       <nav>
         <a href="#apropos">À propos</a> · <a href="#parcours">Parcours</a> ·
